@@ -1,0 +1,28 @@
+server:
+  port: 8881
+
+spring:
+  application:
+    name: processing-service
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: processing-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
+        spring.json.type.mapping: CreditApplicationEvent:com.credit.processing.model.CreditApplicationEvent
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+logging:
+  level:
+    com.credit.processing: DEBUG
+    org.springframework.kafka: DEBUG

@@ -1,0 +1,10 @@
+CREATE TABLE credit_applications (
+    id BIGSERIAL PRIMARY KEY,
+    amount NUMERIC(15,2) NOT NULL,
+    term INTEGER NOT NULL,
+    income NUMERIC(15,2) NOT NULL,
+    current_debt NUMERIC(15,2) NOT NULL,
+    credit_score INTEGER NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'IN_PROCESS',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

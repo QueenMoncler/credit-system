@@ -1,0 +1,33 @@
+POST http://localhost:8888/api/credit-applications
+Content-Type: application/json
+
+{
+  "amount": 100000,
+  "term": 24,
+  "income": 50000,
+  "currentDebt": 10000,
+  "creditScore": 700
+}
+
+//узнать успешно ли
+GET http://localhost:8888/api/credit-applications/1
+
+POST http://localhost:8888/api/credit-applications
+Content-Type: application/json
+{
+  "amount": 500000,
+  "term": 12,
+  "income": 30000,
+  "currentDebt": 5000,
+  "creditScore": 650
+}
+POST http://localhost:8888/api/credit-applications
+Content-Type: application/json
+
+{
+  "amount": 50000,
+  "term": 12,
+  "income": 50000,
+  "currentDebt": 5000,
+  "creditScore": 550
+}
